@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel ❤ Jenifer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hearts" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ================= INÍCIO ================= -->
+  <header class="hero">
+    <p class="eyebrow">desde 10 de novembro de 2026</p>
+    <h1 class="names">
+      <span id="nome-eu">Gabriel</span>
+      <span class="heart-beat">❤</span>
+      <span>Jenifer</span>
+    </h1>
+    <div class="big-months glass">
+      <span class="big-number" id="big-months">0</span>
+      <span class="big-label" id="big-months-label">meses juntos</span>
+    </div>
+
+    <div class="counter">
+      <div class="unit glass"><span id="c-months">0</span><small>meses</small></div>
+      <div class="unit glass"><span id="c-days">0</span><small>dias</small></div>
+      <div class="unit glass"><span id="c-hours">00</span><small>horas</small></div>
+      <div class="unit glass"><span id="c-minutes">00</span><small>minutos</small></div>
+      <div class="unit glass"><span id="c-seconds">00</span><small>segundos</small></div>
+    </div>
+
+    <p class="total" id="total-days"></p>
+    <p class="celebrate" id="celebrate" hidden></p>
+
+    <a href="#proximo" class="scroll-hint" aria-label="Rolar para baixo">⌄</a>
+  </header>
+
+  <main>
+    <!-- ================= PRÓXIMO MESVERSÁRIO ================= -->
+    <section id="proximo" class="section reveal">
+      <h2>Próximo mêsversário</h2>
+      <p class="section-sub" id="next-date"></p>
+      <div class="countdown">
+        <div><span id="n-days">0</span><small>dias</small></div>
+        <div><span id="n-hours">00</span><small>horas</small></div>
+        <div><span id="n-minutes">00</span><small>min</small></div>
+        <div><span id="n-seconds">00</span><small>seg</small></div>
+      </div>
+      <div class="progress glass">
+        <div class="progress-bar" id="progress-bar"><span class="progress-heart">💗</span></div>
+      </div>
+      <p class="progress-text" id="progress-text"></p>
+    </section>
+
+    <!-- ================= MARCOS ================= -->
+    <section class="section reveal">
+      <h2>Nossos marcos</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- ================= GALERIA (só aparece se houver fotos) ================= -->
+    <section class="section reveal" id="galeria-section" hidden>
+      <h2>Nossos momentos</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ================= CARTA ================= -->
+    <section class="section reveal">
+      <div class="envelope-wrap">
+        <button class="envelope" id="envelope" aria-label="Abrir carta">
+          <span class="flap"></span>
+          <span class="seal">💌</span>
+          <span class="envelope-text">clique para abrir</span>
+        </button>
+        <article class="letter glass" id="letter" hidden>
+          <p>Jenii, eu sei que se passaram apenas 1 Mês desde que começamos a namorar, mas eu nunca tive tanta certeza em uma pessoa, como tenho com você!<br />É algo inexplicável. Quero estar contigo a todo momento, e viver o resto da minha vida contigo.</p>
+          <p>Esse é só o primeiro de muitos. Te amo meu amorzinho!!</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><span class="heart-beat">❤</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
