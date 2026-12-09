@@ -10,9 +10,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="locked">
   <div id="hearts" aria-hidden="true"></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="lock" id="lock">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <p class="lock-names">Jenifer</p>
+      <p class="lock-date">10 de dezembro de 2026</p>
+      <div class="countdown" id="lock-countdown">
+        <div><span id="l-days">0</span><small>dias</small></div>
+        <div><span id="l-hours">00</span><small>horas</small></div>
+        <div><span id="l-minutes">00</span><small>min</small></div>
+        <div><span id="l-seconds">00</span><small>seg</small></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= INÍCIO ================= -->
   <header class="hero">
@@ -62,6 +76,7 @@
     <section class="section reveal">
       <h2>Nossos marcos</h2>
       <ol class="timeline" id="timeline"></ol>
+      <p class="timeline-end">A partir daqui, vamos ter tudo o que desejamos!</p>
     </section>
 
     <!-- ================= GALERIA (só aparece se houver fotos) ================= -->
@@ -80,7 +95,9 @@
         </button>
         <article class="letter glass" id="letter" hidden>
           <p>Jenii, eu sei que se passaram apenas 1 Mês desde que começamos a namorar, mas eu nunca tive tanta certeza em uma pessoa, como tenho com você!<br />É algo inexplicável. Quero estar contigo a todo momento, e viver o resto da minha vida contigo.</p>
-          <p>Esse é só o primeiro de muitos. Te amo meu amorzinho!!</p>
+          <p>Você é dedicada, inteligente, carinhosa, cuidadosa, simpática... É tanta coisa, que eu posso ficar o dia todo fazendo esse texto e nunca iria acabar, até porque como eu já te disse MUUIIIITAS vezes, não existem palavras para descrever você e quem você é.</p>
+          <p>Eu vou lembrar eternamente dos presentes e coisas que falou e fez por mim. Nunca me senti tão amado por alguém. Você me faz querer crescer cada vez mais, para poder dar para a gente o melhor de tudo. Sei que atualmente não tenho todo dinheiro do mundo, para te dar as viagens dos teus sonhos e as melhores comidas dos melhores restaurantes, mas te prometo que vou te dar tudo isso e mais um pouco.</p>
+          <p>Esse é só o primeiro de muitos Meses juntos. Te amo meu amorzinho!! Obrigado por me aguentar e fazer parte da minha vida ❤️</p>
         </article>
       </div>
     </section>

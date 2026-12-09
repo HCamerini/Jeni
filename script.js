@@ -5,6 +5,8 @@ const CONFIG = {
   meuNome: "Gabriel",
   // Data em que começamos a namorar: 10/11/2026 (mês começa em 0 → 10 = novembro)
   inicio: new Date(2026, 10, 10, 0, 0, 0),
+  // O site só libera o conteúdo a partir deste momento: 10/12/2026 00:00
+  liberaEm: new Date(2026, 11, 10, 0, 0, 0),
 
 
   // Fotos: coloque os arquivos na pasta "fotos" e liste aqui.
@@ -16,6 +18,12 @@ const CONFIG = {
    Cálculos de tempo
    ========================================================= */
 const DAY = 86400000;
+
+// Só no computador (localhost): ?data=2026-12-10T00:00:05 simula outra data, para prévia.
+const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const simulada = IS_LOCAL && new URLSearchParams(location.search).get("data");
+const OFFSET = simulada ? new Date(simulada) - Date.now() : 0;
+const agora = () => new Date(Date.now() + OFFSET);
 
 function addMonths(date, n) {
   const d = new Date(date);
@@ -53,7 +61,8 @@ const $ = (id) => document.getElementById(id);
 let celebrated = false;
 
 function tick() {
-  const now = new Date();
+  if (checkLock()) return;
+  const now = agora();
   const start = CONFIG.inicio;
 
   if (now < start) {
@@ -122,7 +131,7 @@ function buildTimeline() {
     [36, "3 anos"],
     [60, "5 anos"],
   ];
-  const now = new Date();
+  const now = agora();
   let nextMarked = false;
   const ol = $("timeline");
   ol.innerHTML = "";
@@ -236,6 +245,30 @@ function setupReveal() {
     }
   }, { threshold: 0.15 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+}
+
+/* =========================================================
+   Bloqueio até a data de liberação
+   ========================================================= */
+let wasLocked = false;
+
+function checkLock() {
+  const left = CONFIG.liberaEm - agora();
+  if (left > 0) {
+    wasLocked = true;
+    document.body.classList.add("locked");
+    $("l-days").textContent = Math.floor(left / DAY);
+    $("l-hours").textContent = pad(Math.floor((left % DAY) / 3600000));
+    $("l-minutes").textContent = pad(Math.floor((left % 3600000) / 60000));
+    $("l-seconds").textContent = pad(Math.floor((left % 60000) / 1000));
+    return true;
+  }
+  if (document.body.classList.contains("locked")) {
+    document.body.classList.remove("locked");
+    buildTimeline();
+    if (wasLocked) launchConfetti();
+  }
+  return false;
 }
 
 /* =========================================================
